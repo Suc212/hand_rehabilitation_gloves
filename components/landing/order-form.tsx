@@ -3,17 +3,17 @@
 import type React from "react"
 
 import { useState } from "react"
-import { ORIGINAL_UNIT_PRICE, UNIT_PRICE, priceTiers } from "@/lib/pricing"
+import { UNIT_PRICE, getPriceTiers } from "@/lib/pricing"
 import { ORDER_SUCCESS_PATH } from "@/lib/routes"
 import type { ProductId } from "@/lib/products"
 import { trackAddToCart } from "@/lib/meta-pixel"
 
-const quantityOptions = priceTiers.map(({ quantity, totalPrice, originalTotalPrice, discount, bundleDiscountPercent }) => {
+const getQuantityOptions = (productId: ProductId) => getPriceTiers(productId).map(({ quantity, totalPrice, originalTotalPrice, discount, bundleDiscountPercent }) => {
 
   return {
     quantity,
     unitPrice: UNIT_PRICE,
-    originalUnitPrice: ORIGINAL_UNIT_PRICE,
+    originalUnitPrice: originalTotalPrice / quantity,
     totalPrice,
     originalTotalPrice,
     discount,
@@ -41,6 +41,7 @@ export function OrderForm({ productId, product, contactFields, packageImage, tru
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const quantityOptions = getQuantityOptions(productId)
   const selectedOption = quantityOptions.find((opt) => opt.quantity === selectedQuantity) || quantityOptions[0]
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

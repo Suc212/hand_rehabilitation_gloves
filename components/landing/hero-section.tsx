@@ -1,12 +1,14 @@
+import { DiscountCountdown } from "@/components/landing/discount-countdown"
 import { ProductImage } from "@/components/landing/product-image"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
-import { priceTiers } from "@/lib/pricing"
+import { getPriceTiers } from "@/lib/pricing"
 import { CheckCircle2, Star } from "lucide-react"
 import { DEFAULT_PRODUCT_ID, products, type ProductId } from "@/lib/products"
 
 export function HeroSection({ productId = DEFAULT_PRODUCT_ID }: { productId?: ProductId }) {
   const product = products[productId]
+  const priceTiers = getPriceTiers(productId)
   const caregiver = productId === "rehab-helper-gloves" || productId === "stroke-recovery-gloves"
   return (
     <section className="relative overflow-hidden">
@@ -45,6 +47,7 @@ export function HeroSection({ productId = DEFAULT_PRODUCT_ID }: { productId?: Pr
 
             <div className="flex flex-col gap-4">
               <div className="rounded-xl border bg-card p-4 sm:p-6 shadow-sm">
+                {productId === "rehab-helper-gloves" && <DiscountCountdown />}
                 <div className="grid grid-cols-3 items-baseline gap-2 sm:gap-6">
                   {priceTiers.map((tier) => (
                     <div key={tier.quantity}>
@@ -82,7 +85,7 @@ export function HeroSection({ productId = DEFAULT_PRODUCT_ID }: { productId?: Pr
           </div>
 
           <div className="relative order-first -mx-4 overflow-hidden bg-primary/10 p-3 sm:mx-0 sm:p-4 lg:order-last">
-            <ProductImage caregiver={caregiver} darkHand={productId === "rehab-helper-gloves"} alt={productId === "rehab-helper-gloves" ? "Close-up of hands practising a grip" : caregiver ? "Rehabilitation glove for assisted hand movement practice" : `${product.name} product view`} />
+            <ProductImage caregiver={caregiver && productId !== "rehab-helper-gloves"} alt={caregiver ? "Rehabilitation glove for assisted hand movement practice" : `${product.name} product view`} />
           </div>
         </div>
       </div>

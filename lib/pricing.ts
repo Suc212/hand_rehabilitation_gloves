@@ -25,3 +25,12 @@ export const priceTiers = [1, 2, 3].map((quantity) => {
     discount: originalTotalPrice - totalPrice,
   }
 })
+
+export function getPriceTiers(productId: string) {
+  if (productId !== "rehab-helper-gloves") return priceTiers
+  return priceTiers.map((tier) => ({
+    ...tier,
+    originalTotalPrice: tier.quantity * 2600,
+    discount: tier.quantity * 2600 - tier.totalPrice,
+  }))
+}

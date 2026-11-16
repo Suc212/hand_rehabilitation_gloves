@@ -3,7 +3,7 @@ import { Resend } from "resend"
 import { z } from "zod"
 import { db } from "@/lib/firebase"
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"
-import { priceTiers } from "@/lib/pricing"
+import { getPriceTiers } from "@/lib/pricing"
 import { ORDER_RECEIPT_COOKIE } from "@/lib/order-receipt"
 import { ORDER_SUCCESS_PATH } from "@/lib/routes"
 import { DEFAULT_PRODUCT_ID, PRODUCT_IDS, products } from "@/lib/products"
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const submittedOrder = orderSchema.parse(body)
-    const tier = priceTiers.find((item) => item.quantity === Number(submittedOrder.quantity))!
+    const tier = getPriceTiers(submittedOrder.productId).find((item) => item.quantity === Number(submittedOrder.quantity))!
     const product = products[submittedOrder.productId]
     const orderData = { ...submittedOrder, landingPage: product.path, productName: product.name, totalPrice: String(tier.totalPrice), discount: String(tier.discount) }
     const adminEmail = process.env.ADMIN_EMAIL || "allthegoodthings14@gmail.com"
