@@ -32,13 +32,18 @@ export function DiscountCountdown() {
     Math.floor((remaining % 3600) / 60),
     remaining % 60,
   ]
+  const timeLeft = units === null
+    ? "Limited time"
+    : units[0] === 0
+      ? "Less than a day"
+      : `${units[0]} ${units[0] === 1 ? "day" : "days"}`
 
   return (
     <div className="relative mb-5 overflow-hidden rounded-2xl border border-red-500/15 bg-gradient-to-br from-red-50/80 via-background to-background p-4 sm:p-5 dark:from-red-950/20">
       <div className="inline-flex items-center gap-1.5 rounded-full bg-red-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-red-600 dark:text-red-400">
         <Timer className="h-3.5 w-3.5" aria-hidden="true" /> Limited-time discount
       </div>
-      <h2 className="mt-3 max-w-sm text-lg font-semibold leading-snug tracking-tight text-red-700 dark:text-red-400">7 days before it returns to normal price</h2>
+      <h2 className="mt-3 max-w-sm text-lg font-semibold leading-snug tracking-tight text-red-700 dark:text-red-400">{timeLeft} before offer ends</h2>
       <p className="mt-1.5 text-xs text-muted-foreground">Save <span className="font-semibold text-red-600 dark:text-red-400">GH₵1,000</span> per unit before the discount ends.</p>
       <div className="mt-4 flex items-start gap-2 sm:gap-3" role="timer" aria-label="Time remaining in the seven-day offer" aria-live="off">
         {["Days", "Hours", "Minutes", "Seconds"].map((label, index) => (

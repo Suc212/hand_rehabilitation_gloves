@@ -224,7 +224,9 @@ export function OrderForm({ productId, product, contactFields, packageImage, tru
                 {submitIcon}
                 {isSubmitting
                   ? "Processing..."
-                  : `Order Now - Pay GH₵${selectedOption.totalPrice.toLocaleString()} on Delivery`}
+                  : productId === "rehab-helper-gloves"
+                    ? "Order Now"
+                    : `Order Now - Pay GH₵${selectedOption.totalPrice.toLocaleString()} on Delivery`}
               </button>
 
               <p className="text-center text-xs text-muted-foreground">

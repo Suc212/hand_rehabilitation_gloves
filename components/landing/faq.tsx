@@ -66,7 +66,7 @@ export function FAQ() {
               href="#order"
               className="inline-flex h-12 items-center justify-center rounded-md bg-white px-8 text-base font-semibold text-primary shadow-sm transition-colors hover:bg-white/90"
             >
-              Shop Now
+              Order Now
             </a>
           </div>
         </div>

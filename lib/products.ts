@@ -24,9 +24,9 @@ export const products = {
     name: "Rehab Helper Gloves",
     path: REHAB_HELPER_PATH,
     badge: "",
-    headline: "The cheapest way to",
+    headline: "The Hands are the fastest route to",
     headlineAccent: "stroke recovery",
-    description: "Therapy cost, emotional cost, transportation, and ongoing care can make the cost of stroke recovery add up quickly, the Rehab Helper Gloves offers the most affordable way to stroke recovery at home, making sure treatment continues even outside the hospital, the hand are conditioned everyday at the comfort of the home, this makes the recovery faster than all other stroke recovery options.",
+    description: "Recovering from a stroke can be stressful. Working with your hands is the key to a quicker recovery; hand training helps rebuild neuronal pathways to the brain, and several patients are making significant progress at the moment.",
     benefits: [
       "Recover your grip faster",
       "Rebuild neural pathways",

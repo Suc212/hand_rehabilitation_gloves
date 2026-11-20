@@ -16,7 +16,7 @@ export function SiteHeader() {
           <Link href="/" prefetch={false} className="transition-colors hover:text-primary">Home</Link>
           <Link href={PRODUCT_PATH} prefetch={false} className="transition-colors hover:text-primary">Our product</Link>
           <Link href={`${PRODUCT_PATH}#order`} prefetch={false} className="inline-flex items-center gap-1.5 text-primary hover:underline">
-            Shop now <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            Order Now <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </nav>
       </div>

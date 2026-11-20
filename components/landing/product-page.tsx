@@ -24,6 +24,18 @@ export function ProductLandingPage({ productId }: { productId: ProductId }) {
       <main id="main-content" className="product-page flex-1" tabIndex={-1}>
         <HeroSection productId={productId} />
         <TrustBadges />
+        {productId === "rehab-helper-gloves" && (
+          <section className="bg-primary/5 py-16 sm:py-24" aria-labelledby="affordable-recovery-heading">
+            <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+              <h2 id="affordable-recovery-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+                The cheapest way to <span className="text-primary">stroke recovery</span>
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted-foreground">
+                Therapy cost, emotional cost, transportation, and ongoing care can make the cost of stroke recovery add up quickly, the Rehab Helper Gloves offers the most affordable way to stroke recovery at home, making sure treatment continues even outside the hospital, the hands are conditioned everyday at the comfort of the home, this makes the recovery faster than all other stroke recovery options.
+              </p>
+            </div>
+          </section>
+        )}
         {productId === "rehab-helper-gloves" || productId === "stroke-recovery-gloves" ? <CaregiverSupport recoveryFocused={productId === "stroke-recovery-gloves"} /> : <><ProblemSolution /><Benefits /></>}
         <Reviews />
         <ProductVideo />
