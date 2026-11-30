@@ -6,7 +6,6 @@ const OLD_ORIGINAL_UNIT_PRICE = 2300
 export const ORIGINAL_UNIT_PRICE = Math.round((UNIT_PRICE * OLD_ORIGINAL_UNIT_PRICE) / OLD_UNIT_PRICE)
 
 const THREE_UNIT_DISCOUNT_PERCENT = 10
-const REHAB_HELPER_UNIT_PRICE = 2000
 const REHAB_HELPER_ORIGINAL_UNIT_PRICE = 2600
 
 export const bundlePrices: Record<number, number> = {
@@ -29,17 +28,13 @@ export const priceTiers = [1, 2, 3].map((quantity) => {
   }
 })
 
-const rehabHelperPriceTiers = priceTiers.map(({ quantity, bundleDiscountPercent }) => {
-  const totalPrice = Math.round(quantity * REHAB_HELPER_UNIT_PRICE * (1 - bundleDiscountPercent / 100))
-  const originalTotalPrice = quantity * REHAB_HELPER_ORIGINAL_UNIT_PRICE
+const rehabHelperPriceTiers = priceTiers.map((tier) => {
+  const originalTotalPrice = tier.quantity * REHAB_HELPER_ORIGINAL_UNIT_PRICE
 
   return {
-    quantity,
-    unitPrice: REHAB_HELPER_UNIT_PRICE,
-    totalPrice,
+    ...tier,
     originalTotalPrice,
-    bundleDiscountPercent,
-    discount: originalTotalPrice - totalPrice,
+    discount: originalTotalPrice - tier.totalPrice,
   }
 })
 
