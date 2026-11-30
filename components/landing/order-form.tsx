@@ -3,20 +3,16 @@
 import type React from "react"
 
 import { useState } from "react"
-import { UNIT_PRICE, getPriceTiers } from "@/lib/pricing"
+import { getPriceTiers } from "@/lib/pricing"
 import { ORDER_SUCCESS_PATH } from "@/lib/routes"
 import type { ProductId } from "@/lib/products"
 import { trackAddToCart } from "@/lib/meta-pixel"
 
-const getQuantityOptions = (productId: ProductId) => getPriceTiers(productId).map(({ quantity, totalPrice, originalTotalPrice, discount, bundleDiscountPercent }) => {
+const getQuantityOptions = (productId: ProductId) => getPriceTiers(productId).map((tier) => {
+  const { quantity, bundleDiscountPercent } = tier
 
   return {
-    quantity,
-    unitPrice: UNIT_PRICE,
-    originalUnitPrice: originalTotalPrice / quantity,
-    totalPrice,
-    originalTotalPrice,
-    discount,
+    ...tier,
     label: `${quantity} ${quantity === 1 ? "Unit" : "Units"}`,
     description:
       quantity === 1
@@ -102,9 +98,11 @@ export function OrderForm({ productId, product, contactFields, packageImage, tru
             <span className="rounded-full bg-primary/10 px-3 py-1.5 font-semibold text-primary">
               Limited stock available for delivery
             </span>
-            <span className="rounded-full bg-secondary px-3 py-1.5 font-medium text-secondary-foreground">
-              Bundle deal active today
-            </span>
+            {productId !== "rehab-helper-gloves" && (
+              <span className="rounded-full bg-secondary px-3 py-1.5 font-medium text-secondary-foreground">
+                Bundle deal active today
+              </span>
+            )}
           </div>
         </div>
 
@@ -185,10 +183,10 @@ export function OrderForm({ productId, product, contactFields, packageImage, tru
               <div className="rounded-xl bg-muted/50 p-4">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">
-                    {selectedOption.quantity} x {product.name} @ GH₵{UNIT_PRICE.toLocaleString()}
+                    {selectedOption.quantity} x {product.name} @ GH₵{selectedOption.unitPrice.toLocaleString()}
                   </span>
                   <span className="font-medium text-foreground">
-                    GH₵{(selectedOption.quantity * UNIT_PRICE).toLocaleString()}
+                    GH₵{(selectedOption.quantity * selectedOption.unitPrice).toLocaleString()}
                   </span>
                 </div>
                 <div className="mt-2 flex items-center justify-between text-sm">
@@ -199,7 +197,7 @@ export function OrderForm({ productId, product, contactFields, packageImage, tru
                 </div>
                 {selectedOption.discount > 0 && (
                   <div className="mt-2 flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Bundle Discount</span>
+                    <span className="text-muted-foreground">{productId === "rehab-helper-gloves" ? "Total Savings" : "Bundle Discount"}</span>
                     <span className="font-medium text-primary">-GH₵{selectedOption.discount.toLocaleString()}</span>
                   </div>
                 )}

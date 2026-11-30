@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { priceTiers } from "@/lib/pricing"
+import { bundlePrices, getPriceTiers } from "@/lib/pricing"
 import { DEFAULT_PRODUCT_ID, PRODUCT_IDS } from "@/lib/products"
 
 export const ORDER_RECEIPT_COOKIE = "korret_order_receipt"
@@ -18,8 +18,10 @@ export function readOrderReceipt(value: string | undefined): OrderReceipt | null
   try {
     const result = receiptSchema.safeParse(JSON.parse(decodeURIComponent(value)))
     if (!result.success) return null
-    const tier = priceTiers.find((item) => item.quantity === result.data.quantity)
-    return tier?.totalPrice === result.data.totalPrice ? result.data : null
+    const { productId, quantity, totalPrice } = result.data
+    const tier = getPriceTiers(productId).find((item) => item.quantity === quantity)
+    const matchesPreviousPrice = productId === "rehab-helper-gloves" && totalPrice === bundlePrices[quantity]
+    return tier?.totalPrice === totalPrice || matchesPreviousPrice ? result.data : null
   } catch {
     return null
   }

@@ -67,7 +67,7 @@ export function HeroSection({ productId = DEFAULT_PRODUCT_ID }: { productId?: Pr
                       {tier.quantity > 1 && (
                         <p className="text-xs font-medium text-primary">{tier.bundleDiscountPercent}% bundle discount</p>
                       )}
-                      {tier.quantity > 1 && (
+                      {(tier.quantity > 1 || productId === "rehab-helper-gloves") && (
                         <p className="text-xs font-medium text-primary">Save GH₵{tier.discount.toLocaleString()}</p>
                       )}
                     </div>
