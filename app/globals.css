@@ -94,6 +94,24 @@
   }
 }
 
+.holiday-product-theme {
+  --background: #fffdf7;
+  --foreground: #17332b;
+  --card: #fffefa;
+  --card-foreground: #17332b;
+  --primary: #064e3b;
+  --primary-foreground: #fffbeb;
+  --secondary: #f7edcf;
+  --secondary-foreground: #17332b;
+  --muted: #dcebe2;
+  --muted-foreground: #475b51;
+  --accent: #064e3b;
+  --accent-foreground: #fffbeb;
+  --border: #d7e3d9;
+  --input: #a8bfb0;
+  --ring: #047857;
+}
+
 /* Keep the hero and compact trust strip fully laid out. Offscreen detail
    sections can skip rendering until near the viewport; auto remembers their
    real height after rendering. Unsupported browsers use normal layout. */

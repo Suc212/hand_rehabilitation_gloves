@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button"
+
 const faqs = [
   {
     question: "Is this a replacement for physical therapy?",
@@ -64,7 +66,7 @@ export function FAQ() {
           <div className="mt-6 flex justify-center">
             <a
               href="#order"
-              className="inline-flex h-12 items-center justify-center rounded-md bg-white px-8 text-base font-semibold text-primary shadow-sm transition-colors hover:bg-white/90"
+              className={buttonVariants({ variant: "secondary", size: "lg", className: "h-12 px-8 text-base font-semibold shadow-sm" })}
             >
               Order Now
             </a>

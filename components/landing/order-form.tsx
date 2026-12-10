@@ -3,6 +3,7 @@
 import type React from "react"
 
 import { useState } from "react"
+import { DiscountCountdown } from "@/components/landing/discount-countdown"
 import { getPriceTiers } from "@/lib/pricing"
 import { ORDER_SUCCESS_PATH } from "@/lib/routes"
 import type { ProductId } from "@/lib/products"
@@ -131,6 +132,7 @@ export function OrderForm({ productId, product, contactFields, packageImage, tru
             {error && <div role="alert" className="mb-5 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}
 
             <div className="space-y-5">
+              {productId === "rehab-helper-gloves" && <DiscountCountdown savings={selectedOption.discount} />}
               <fieldset className="min-w-0">
                 <legend className="text-base font-semibold">How Many Do You Want?</legend>
                 <div className="mt-3 grid gap-3">
@@ -155,7 +157,11 @@ export function OrderForm({ productId, product, contactFields, packageImage, tru
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-semibold text-foreground">{option.label}</span>
+                          <span className={productId === "rehab-helper-gloves" && option.quantity === 1
+                            ? "rounded-md bg-amber-100 px-2 py-0.5 font-semibold text-emerald-950"
+                            : "font-semibold text-foreground"}>
+                            {option.label}
+                          </span>
                           {option.popular && (
                             <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
                               Most Popular

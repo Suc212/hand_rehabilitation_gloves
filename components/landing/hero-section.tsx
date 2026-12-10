@@ -61,7 +61,9 @@ export function HeroSection({ productId = DEFAULT_PRODUCT_ID }: { productId?: Pr
                       >
                         GH₵{tier.totalPrice.toLocaleString()}
                       </p>
-                      <p className="text-xs sm:text-sm text-muted-foreground">
+                      <p className={productId === "rehab-helper-gloves" && tier.quantity === 1
+                        ? "inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-emerald-950 sm:text-sm"
+                        : "text-xs text-muted-foreground sm:text-sm"}>
                         {tier.quantity} {tier.quantity === 1 ? "Unit" : "Units"}
                       </p>
                       {tier.quantity > 1 && (

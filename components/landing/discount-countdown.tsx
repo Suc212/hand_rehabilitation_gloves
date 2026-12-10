@@ -11,10 +11,11 @@ export function getRemainingSeconds(now: number) {
   return Math.max(0, Math.ceil((OFFER_END_MS - now) / 1000))
 }
 
-export function DiscountCountdown() {
+export function DiscountCountdown({ savings }: { savings?: number } = {}) {
   const [remaining, setRemaining] = useState<number | null>(null)
   const [wordIndex, setWordIndex] = useState(0)
   const offerIsActive = remaining !== null && remaining > 0
+  const showSavings = savings !== undefined
 
   useEffect(() => {
     if (getRemainingSeconds(Date.now()) === 0) return
@@ -24,26 +25,40 @@ export function DiscountCountdown() {
       setRemaining(seconds)
       if (seconds === 0) window.clearInterval(interval)
     }
-    const interval = window.setInterval(update, 250)
+    const interval = window.setInterval(update, showSavings ? 60_000 : 250)
     update()
     document.addEventListener("visibilitychange", update)
     return () => {
       window.clearInterval(interval)
       document.removeEventListener("visibilitychange", update)
     }
-  }, [])
+  }, [showSavings])
 
   useEffect(() => {
-    if (!offerIsActive) return
+    if (!offerIsActive || showSavings) return
 
     const interval = window.setInterval(() => {
       setWordIndex((index) => (index + 1) % CAMPAIGN_WORDS.length)
     }, 3000)
 
     return () => window.clearInterval(interval)
-  }, [offerIsActive])
+  }, [offerIsActive, showSavings])
 
   if (!remaining) return null
+
+  if (showSavings) {
+    return (
+      <div className="flex items-start gap-3 rounded-xl border border-emerald-800 bg-emerald-950 p-4 text-amber-50">
+        <Gift className="mt-0.5 size-5 shrink-0 text-amber-300" aria-hidden="true" />
+        <div>
+          <p className="font-semibold">Christmas Discount</p>
+          <p className="mt-1 text-sm text-amber-100">
+            Save <strong className="text-amber-300">GH₵{savings.toLocaleString()}</strong> on your selection through December 31.
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   const units = [
     Math.floor(remaining / 86400),

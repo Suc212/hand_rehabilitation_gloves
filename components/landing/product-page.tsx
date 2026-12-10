@@ -20,8 +20,8 @@ import { cn } from "@/lib/utils"
 
 export function ProductLandingPage({ productId }: { productId: ProductId }) {
   return (
-    <>
-      <main id="main-content" className="product-page flex-1" tabIndex={-1}>
+    <div className={cn("contents", productId === "rehab-helper-gloves" && "holiday-product-theme")}>
+      <main id="main-content" className="product-page flex-1 bg-background text-foreground" tabIndex={-1}>
         <HeroSection productId={productId} />
         <TrustBadges />
         {productId === "rehab-helper-gloves" && (
@@ -66,6 +66,6 @@ export function ProductLandingPage({ productId }: { productId: ProductId }) {
         />
       </main>
       <Footer productPath={products[productId].path} />
-    </>
+    </div>
   )
 }
