@@ -24,8 +24,8 @@ export const products = {
     name: "Rehab Helper Gloves",
     path: REHAB_HELPER_PATH,
     badge: "",
-    headline: "The Hands are the fastest route to",
-    headlineAccent: "stroke recovery",
+    headline: "The Hands Are the Fastest Route to",
+    headlineAccent: "Stroke Recovery",
     description: "Recovering from a stroke can be stressful. Working with your hands is the key to a quicker recovery; hand training helps rebuild neuronal pathways to the brain, and several patients are making significant progress at the moment.",
     benefits: [
       "Recover your grip faster",
@@ -38,8 +38,8 @@ export const products = {
     name: "Rehab Helper Gloves",
     path: STROKE_RECOVERY_PATH,
     badge: "",
-    headline: "The Hands are the fastest route to",
-    headlineAccent: "stroke recovery",
+    headline: "The Hands Are the Fastest Route to",
+    headlineAccent: "Stroke Recovery",
     description: "Recovering from a stroke can be stressful. Working with your hands is the key to a quicker recovery; hand training helps rebuild neuronal pathways to the brain, and several patients are making significant progress at the moment.",
     benefits: [
       "Recover your grip faster",

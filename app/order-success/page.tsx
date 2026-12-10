@@ -83,7 +83,7 @@ export default async function OrderSuccessPage() {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href={product.path} prefetch={false} className={buttonVariants({ size: "lg", className: "h-12" })}>Back to product <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></Link>
-          <Link href={`${product.path}#order`} prefetch={false} className={buttonVariants({ variant: "outline", size: "lg", className: "h-12 bg-card" })}>Place another order</Link>
+          <Link href={`${product.path}#order`} prefetch={false} className={buttonVariants({ variant: "outline", size: "lg", className: "h-12" })}>Place another order</Link>
         </div>
       </div>
     </main>

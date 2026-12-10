@@ -41,7 +41,7 @@ export default function HomePageDraft() {
               <Link href={PRODUCT_PATH} prefetch={false} className={buttonVariants({ size: "lg", className: "h-12 px-6" })}>
                 Explore the glove <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
               </Link>
-              <a href="#our-approach" className={buttonVariants({ variant: "outline", size: "lg", className: "h-12 bg-transparent px-6" })}>Get to know us</a>
+              <a href="#our-approach" className={buttonVariants({ variant: "outline", size: "lg", className: "h-12 px-6" })}>Get to know us</a>
             </div>
             <div className="mt-8 flex items-center gap-2 text-sm text-muted-foreground"><Truck aria-hidden="true" className="h-4 w-4 text-primary" /> Free delivery across Ghana</div>
           </div>
@@ -98,7 +98,7 @@ export default function HomePageDraft() {
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 md:flex-row md:items-center">
           <div><h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Make room for your next small step.</h2><p className="mt-3 text-sm opacity-90">Explore the glove and find the option that fits your routine.</p></div>
-          <Link href={PRODUCT_PATH} prefetch={false} className={buttonVariants({ variant: "secondary", size: "lg", className: "h-12 shrink-0 bg-white px-6 text-primary hover:bg-white/90" })}>Explore the product <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></Link>
+          <Link href={PRODUCT_PATH} prefetch={false} className={buttonVariants({ variant: "secondary", size: "lg", className: "h-12 shrink-0 px-6" })}>Explore the product <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></Link>
         </div>
       </section>
     </main>

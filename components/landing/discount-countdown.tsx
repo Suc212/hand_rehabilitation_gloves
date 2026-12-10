@@ -1,10 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Timer } from "lucide-react"
+import { Gift, Snowflake } from "lucide-react"
 
-// Finish the current seven-day offer without starting another cycle.
-const OFFER_END_MS = Date.UTC(2026, 10, 30, 1, 27, 18)
+// Ghana uses UTC, so the campaign runs through December 31, 2026 locally.
+const OFFER_END_MS = Date.UTC(2027, 0, 1)
+const CAMPAIGN_WORDS = ["love", "healing", "hope", "care"]
 
 export function getRemainingSeconds(now: number) {
   return Math.max(0, Math.ceil((OFFER_END_MS - now) / 1000))
@@ -12,6 +13,8 @@ export function getRemainingSeconds(now: number) {
 
 export function DiscountCountdown() {
   const [remaining, setRemaining] = useState<number | null>(null)
+  const [wordIndex, setWordIndex] = useState(0)
+  const offerIsActive = remaining !== null && remaining > 0
 
   useEffect(() => {
     if (getRemainingSeconds(Date.now()) === 0) return
@@ -30,6 +33,16 @@ export function DiscountCountdown() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!offerIsActive) return
+
+    const interval = window.setInterval(() => {
+      setWordIndex((index) => (index + 1) % CAMPAIGN_WORDS.length)
+    }, 3000)
+
+    return () => window.clearInterval(interval)
+  }, [offerIsActive])
+
   if (!remaining) return null
 
   const units = [
@@ -38,25 +51,36 @@ export function DiscountCountdown() {
     Math.floor((remaining % 3600) / 60),
     remaining % 60,
   ]
-  const timeLeft = units[0] === 0
-    ? "Less than a day"
-    : `${units[0]} ${units[0] === 1 ? "day" : "days"}`
-
   return (
-    <div className="relative mb-5 overflow-hidden rounded-2xl border border-red-500/15 bg-gradient-to-br from-red-50/80 via-background to-background p-4 sm:p-5 dark:from-red-950/20">
-      <div className="inline-flex items-center gap-1.5 rounded-full bg-red-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-red-600 dark:text-red-400">
-        <Timer className="h-3.5 w-3.5" aria-hidden="true" /> Limited-time discount
+    <div className="relative mb-5 overflow-hidden rounded-2xl border border-emerald-800 bg-gradient-to-br from-emerald-950 to-green-900 p-4 text-white sm:p-5">
+      <Snowflake className="pointer-events-none absolute -right-4 -top-5 size-28 rotate-12 text-emerald-100/15" aria-hidden="true" />
+      <div className="relative flex items-center gap-3">
+        <span className="rounded-xl bg-red-700 p-2.5 text-white">
+          <Gift className="size-5" aria-hidden="true" />
+        </span>
+        <h2 className="text-2xl font-bold leading-snug tracking-tight text-white sm:text-3xl">Start Now</h2>
       </div>
-      <h2 className="mt-3 max-w-sm text-lg font-semibold leading-snug tracking-tight text-red-700 dark:text-red-400">{timeLeft} before offer ends</h2>
-      <div className="mt-4 flex items-start gap-2 sm:gap-3" role="timer" aria-label="Time remaining in the seven-day offer" aria-live="off">
+      <div className="relative mt-4 flex items-start gap-2 sm:gap-3" role="timer" aria-label="Time remaining for the year-end offer" aria-live="off">
         {["Days", "Hours", "Minutes", "Seconds"].map((label, index) => (
           <div key={label} className="relative min-w-0 flex-1 text-center">
-            {index > 0 && <span aria-hidden="true" className="absolute -left-1.5 top-2.5 text-lg font-light text-red-400/70 sm:-left-2">:</span>}
-            <span className="block rounded-xl border border-red-500/10 bg-background/80 py-2.5 text-2xl font-semibold tabular-nums tracking-tight text-red-700 shadow-[0_2px_8px_-4px_rgba(185,28,28,0.15)] dark:text-red-400 sm:text-3xl">{String(units[index]).padStart(2, "0")}</span>
-            <span className="mt-2 block text-[9px] font-medium uppercase tracking-[0.15em] text-muted-foreground">{label}</span>
+            <span className="block rounded-xl border border-amber-100/25 bg-black/20 py-2.5 text-2xl font-semibold tabular-nums tracking-tight text-amber-100 sm:text-3xl">{String(units[index]).padStart(2, "0")}</span>
+            <span className="mt-2 block text-[10px] font-medium uppercase tracking-wide text-emerald-50">{label}</span>
           </div>
         ))}
       </div>
+      <p className="relative mt-4 text-2xl font-medium leading-tight sm:text-3xl">
+        <span className="sr-only">of love, healing, hope, and care</span>
+        <span aria-hidden="true">
+          of{" "}
+          <strong className="font-extrabold text-amber-300 [text-shadow:0_0_8px_rgba(252,211,77,0.35)]">
+            <span className="motion-reduce:hidden">{CAMPAIGN_WORDS[wordIndex]}</span>
+            <span className="hidden motion-reduce:inline">love</span>
+          </strong>
+        </span>
+      </p>
+      <p className="relative mt-2 text-sm leading-relaxed text-amber-300">
+        Enjoy an end of the year discount on all bundles as you start your recovery journey.
+      </p>
     </div>
   )
 }
