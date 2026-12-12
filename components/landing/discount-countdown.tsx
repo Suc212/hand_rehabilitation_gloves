@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react"
 import { Gift, Snowflake } from "lucide-react"
+import { HOLIDAY_OFFER_END_MS, HOLIDAY_OFFER_LAST_DAY } from "@/lib/holiday-offer"
 
-// Ghana uses UTC, so the campaign runs through December 31, 2026 locally.
-const OFFER_END_MS = Date.UTC(2027, 0, 1)
 const CAMPAIGN_WORDS = ["love", "healing", "hope", "care"]
 
 export function getRemainingSeconds(now: number) {
-  return Math.max(0, Math.ceil((OFFER_END_MS - now) / 1000))
+  return Math.max(0, Math.ceil((HOLIDAY_OFFER_END_MS - now) / 1000))
 }
 
 export function DiscountCountdown({ savings }: { savings?: number } = {}) {
@@ -53,7 +52,7 @@ export function DiscountCountdown({ savings }: { savings?: number } = {}) {
         <div>
           <p className="font-semibold">Christmas Discount</p>
           <p className="mt-1 text-sm text-amber-100">
-            Save <strong className="text-amber-300">GH₵{savings.toLocaleString()}</strong> on your selection through December 31.
+            Save <strong className="text-amber-300">GH₵{savings.toLocaleString()}</strong> on your selection through {HOLIDAY_OFFER_LAST_DAY}.
           </p>
         </div>
       </div>
